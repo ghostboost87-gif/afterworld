@@ -16,6 +16,8 @@ function close(){$('box').close()}
 const towns=f=>g.cities.filter(x=>x.f===f),army=f=>sum(towns(f),'troops'),alive=()=>g.states.filter(x=>towns(x.id).length)
 const men=x=>g.people.filter(p=>p.city===x.id&&p.status==='재직'),lord=f=>g.people.find(p=>p.f===f&&p.rank==='군주'&&p.status==='재직')
 const name=f=>g.states[f]?.name||'빈 거점',color=f=>'#'+(g.states[f]?.color||'495769'),flag=f=>'<span class=badge style="background:'+color(f)+'">'+name(f)+'</span>'
+const portraitCell=p=>Math.max(0,Math.min(99,(parseInt(String(p?.id||'H001').replace('H',''),10)||1)-1));
+const portrait=(p,cls='')=>{const n=portraitCell(p),x=n%10,y=Math.floor(n/10);return '<div class="portrait '+cls+'" style="background-image:url(\'portraits.webp\');background-position:'+((x/9)*100)+'% '+((y/9)*100)+'%"></div>'}
 const near=x=>x.links.map(i=>g.cities[i]),home=()=>g.subject?(controls(base())?base():null):towns(g.me).find(x=>x.id===g.states[g.me].hq)||towns(g.me)[0],year=()=>g.year+Math.floor(g.t/12),month=()=>g.t%12+1
 function log(s){g.log.unshift(year()+'.'+month()+'　'+s);g.log.length=Math.min(250,g.log.length)}
 function fullMap(){return [599.5,656,Math.max(1312,1199*$('map').clientHeight/$('map').clientWidth)]}
@@ -62,7 +64,8 @@ function drawMarkers(){
  let h=w>37?15:12
  let edge=selected?'#ffdd77':adj?'#69ffff':a.f<0?'#afbccc':color(a.f)
  let value=layer==='자원'?fmt(a.gold)+' / '+fmt(a.food):layer==='세력'?name(a.f):layer==='지형'?{평:'평야',산:'산악',강:'하천',해:'해안'}[a.land]:''
- labels+='<g transform="translate('+x+' '+y+')" class="city" data-i="'+a.id+'"><title>'+a.name+' · '+name(a.f)+' · 병력 '+fmt(a.troops)+'</title>'+
+ const ruler=g.states[a.f]?.hq===a.id?lord(a.f):null,pi=ruler?portraitCell(ruler):-1,px=pi%10,py=Math.floor(pi/10),avatar=ruler?'<circle cx="'+(-w-17)+'" cy="-2" r="14" fill="#071425" stroke="'+edge+'" stroke-width="2"/><svg x="'+(-w-30)+'" y="-15" width="26" height="26" viewBox="'+(px*64)+' '+(py*64)+' 64 64"><image href="portraits.webp" width="640" height="640"/></svg>':'';
+ labels+='<g transform="translate('+x+' '+y+')" class="city" data-i="'+a.id+'"><title>'+a.name+' · '+name(a.f)+' · 병력 '+fmt(a.troops)+(ruler?' · 군주 '+ruler.name:'')+'</title>'+avatar+
  '<path d="M-'+w+' 0l8 -'+h+'H'+(w-8)+'l8 '+h+' -8 '+h+'H-'+(w-8)+'Z" fill="'+(selected?'#59330c':'#071425')+'" stroke="'+edge+'" stroke-width="'+(selected?3:1.6)+'"/>'+
  '<text text-anchor="middle" y="'+(w>37?5:4)+'" fill="'+(selected?'#ffecb3':'#ffffff')+'" font-size="'+(w>37?15:12)+'">'+a.name+'</text>'+
  '<rect x="-13" y="'+(h-1)+'" width="26" height="4" rx="2" stroke="'+(a.f===g.me?'white':'#081321')+'" fill="'+(a.f<0?'#667486':color(a.f))+'"/>'+
@@ -172,7 +175,7 @@ function profiles(a){
  modal('인물 열전',['lead','war','int','pol','cha','tech'].map((k,i)=>btn(['통솔','무력','지력','정치','매력','기술'][i],()=>profiles(sorted.sort((x,y)=>y[k]-x[k])))).join('')+sorted.map(p=>stat(btn(p.name,()=>profile(p)),(p.f<0?'무소속':name(p.f))+' · '+p.status+'　'+[p.lead,p.war,p.int,p.pol,p.cha,p.tech].join(' / '))).join(''),false,true)
 }
 function profile(p){
- modal(p.name,'<img width=74 height=84 style="float:left;margin-right:14px" src="portrait.svg">'+(p.f<0?'무소속':flag(p.f))+' '+g.cities[p.city].name+' · '+p.status+' · '+p.rank+'<p>'+p.era+'의 기억 · 빙의자 '+p.age+'세 · '+p.id+'</p><div style="clear:both"></div>'+stats({통솔력:p.lead,무력:p.war,지력:p.int,정치력:p.pol,매력:p.cha,기술력:p.tech,경험:p.xp,용명:p.glory,충성:p.loyal,야망:p.ambition,의리:p.duty,성격:p.temper,상성:p.affinity,특기:p.skill})+'<p>'+p.forms.join(' · ')+'</p><small>한국사 위인 100명 · 사용자 제공 게임 능력치</small>')
+ modal(p.name,portrait(p,'portrait-large')'+(p.f<0?'무소속':flag(p.f))+' '+g.cities[p.city].name+' · '+p.status+' · '+p.rank+'<p>'+p.era+'의 기억 · 빙의자 '+p.age+'세 · '+p.id+'</p><div style="clear:both"></div>'+stats({통솔력:p.lead,무력:p.war,지력:p.int,정치력:p.pol,매력:p.cha,기술력:p.tech,경험:p.xp,용명:p.glory,충성:p.loyal,야망:p.ambition,의리:p.duty,성격:p.temper,상성:p.affinity,특기:p.skill})+'<p>'+p.forms.join(' · ')+'</p><small>한국사 위인 100명 · 사용자 제공 게임 능력치</small>')
 }
 
 function limit(f=g.me){if(g.subject&&f===g.me)return 4;return Math.min(10,3+Math.floor(g.states[f].fame/20)+Math.floor(towns(f).length/5))}
