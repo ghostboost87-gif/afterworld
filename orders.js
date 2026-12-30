@@ -236,7 +236,7 @@ function panels(){
  const title=own?(c.auto?c.policy||policies[0]:g.subject?'지방 통치':'직접 운영'):''
  const node=$('panel')
  node.className='console'+(compact?' compact':'')
- node.innerHTML=`<div class="banner ${c.name==='서울'?'seoul':''}"><div class="crest">${ico('hall')}</div><div><h1>${c.name}<em>${g.states[c.f]?.hq===c.id?'본부':c.capital?'중심지':'거점'}</em></h1><div>${flag(c.f)}　${title}</div></div></div>
+ node.innerHTML=`<div class="banner ${c.name==='서울'?'seoul':''}"><div class="crest">${lord(c.f)?portrait(lord(c.f),'lord-portrait'):ico('hall')}</div><div><h1>${c.name}<em>${g.states[c.f]?.hq===c.id?'본부':c.capital?'중심지':'거점'}</em></h1><div>${flag(c.f)}　${title}</div></div></div>
  <div class="inventory">${metrics.map(([label,n,i])=>'<div>'+ico(i)+label+'<b>'+fmt(n)+'</b></div>').join('')}</div>
  <div class="statusHead">도시 상태 ${btn('상세 정보',cityDetails,'inspect')}</div>
  <div class="gauges">${gauges.map(([label,n])=>'<div>'+label+'<meter value="'+n+'" max="100"></meter><b>'+n+'</b></div>').join('')}</div>
