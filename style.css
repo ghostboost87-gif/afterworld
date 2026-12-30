@@ -157,3 +157,6 @@ dialog .stat{height:auto;min-height:38px;padding:3px}
 .staff button:not(.tile){background:none;box-shadow:none;border:0;margin:0;padding:4px;min-height:30px;color:#ffdc95;white-space:nowrap}
 .staff td:nth-child(2) button:not(.tile){color:#90d9ff}
 .staff .disloyal{color:#ff9678;font-weight:bold}
+
+/* H001-H100 portrait atlas */
+.portrait{display:inline-block;flex:0 0 auto;width:42px;height:42px;border-radius:50%;background-repeat:no-repeat;background-size:1000% 1000%;border:2px solid #d6b56f;box-shadow:0 2px 8px #0009;background-color:#172338}.portrait-large{float:left;width:82px;height:92px;border-radius:10px;margin:0 14px 10px 0;background-size:1000% 1000%;border-width:2px}.crest .lord-portrait{width:58px;height:58px;border-radius:50%;border-width:3px}.crest{display:flex;align-items:center;justify-content:center;overflow:hidden}
