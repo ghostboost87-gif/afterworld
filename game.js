@@ -17,7 +17,7 @@ const towns=f=>g.cities.filter(x=>x.f===f),army=f=>sum(towns(f),'troops'),alive=
 const men=x=>g.people.filter(p=>p.city===x.id&&p.status==='재직'),lord=f=>g.people.find(p=>p.f===f&&p.rank==='군주'&&p.status==='재직')
 const name=f=>g.states[f]?.name||'빈 거점',color=f=>'#'+(g.states[f]?.color||'495769'),flag=f=>'<span class=badge style="background:'+color(f)+'">'+name(f)+'</span>'
 const portraitCell=p=>Math.max(0,Math.min(99,(parseInt(String(p?.id||'H001').replace('H',''),10)||1)-1));
-const portrait=(p,cls='')=>{const n=portraitCell(p),x=n%10,y=Math.floor(n/10);return '<div class="portrait '+cls+'" style="background-image:url(\'portraits.svg\');background-position:'+((x/9)*100)+'% '+((y/9)*100)+'%"></div>'}
+const portrait=(p,cls='')=>{const n=portraitCell(p),x=n%10,y=Math.floor(n/10);return '<div role="img" aria-label="'+p.name+'" title="'+p.name+'" class="portrait '+cls+'" style="'+(cls==='lord-portrait'?'width:100%;height:100%;border:0;':'')+'background-image:url(\'portraits.svg\');background-position:'+((x/9)*100)+'% '+((y/9)*100)+'%"></div>'}
 const near=x=>x.links.map(i=>g.cities[i]),home=()=>g.subject?(controls(base())?base():null):towns(g.me).find(x=>x.id===g.states[g.me].hq)||towns(g.me)[0],year=()=>g.year+Math.floor(g.t/12),month=()=>g.t%12+1
 function log(s){g.log.unshift(year()+'.'+month()+'　'+s);g.log.length=Math.min(250,g.log.length)}
 function fullMap(){return [599.5,656,Math.max(1312,1199*$('map').clientHeight/$('map').clientWidth)]}
@@ -175,7 +175,7 @@ function profiles(a){
  modal('인물 열전',['lead','war','int','pol','cha','tech'].map((k,i)=>btn(['통솔','무력','지력','정치','매력','기술'][i],()=>profiles(sorted.sort((x,y)=>y[k]-x[k])))).join('')+sorted.map(p=>stat(btn(p.name,()=>profile(p)),(p.f<0?'무소속':name(p.f))+' · '+p.status+'　'+[p.lead,p.war,p.int,p.pol,p.cha,p.tech].join(' / '))).join(''),false,true)
 }
 function profile(p){
- modal(p.name,portrait(p,'portrait-large')'+(p.f<0?'무소속':flag(p.f))+' '+g.cities[p.city].name+' · '+p.status+' · '+p.rank+'<p>'+p.era+'의 기억 · 빙의자 '+p.age+'세 · '+p.id+'</p><div style="clear:both"></div>'+stats({통솔력:p.lead,무력:p.war,지력:p.int,정치력:p.pol,매력:p.cha,기술력:p.tech,경험:p.xp,용명:p.glory,충성:p.loyal,야망:p.ambition,의리:p.duty,성격:p.temper,상성:p.affinity,특기:p.skill})+'<p>'+p.forms.join(' · ')+'</p><small>한국사 위인 100명 · 사용자 제공 게임 능력치</small>')
+ modal(p.name,portrait(p,'portrait-large')+(p.f<0?'무소속':flag(p.f))+' '+g.cities[p.city].name+' · '+p.status+' · '+p.rank+'<p>'+p.era+'의 기억 · 빙의자 '+p.age+'세 · '+p.id+'</p><div style="clear:both"></div>'+stats({통솔력:p.lead,무력:p.war,지력:p.int,정치력:p.pol,매력:p.cha,기술력:p.tech,경험:p.xp,용명:p.glory,충성:p.loyal,야망:p.ambition,의리:p.duty,성격:p.temper,상성:p.affinity,특기:p.skill})+'<p>'+p.forms.join(' · ')+'</p><small>한국사 위인 100명 · 사용자 제공 게임 능력치</small>')
 }
 
 function limit(f=g.me){if(g.subject&&f===g.me)return 4;return Math.min(10,3+Math.floor(g.states[f].fame/20)+Math.floor(towns(f).length/5))}
